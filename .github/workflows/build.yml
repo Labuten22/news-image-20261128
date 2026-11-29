@@ -1,0 +1,32 @@
+name: Build entry image
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the program
+        run: python3 main.py
+      - name: Check the image
+        run: |
+          ls -l entry.png /output/entry.png 2>/dev/null || ls -l entry.png
+          python3 -c "import struct; d=open('entry.png','rb').read() if __import__('os').path.exists('entry.png') else open('/output/entry.png','rb').read(); w,h=struct.unpack('>II', d[16:24]); print(len(d), w, h); assert (w,h)==(1024,1024) and len(d)<=1048576"
+      - name: Commit entry.png
+        run: |
+          cp /output/entry.png entry.png 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add entry.png
+          git diff --cached --quiet || git commit -m "Build entry.png from main.py"
+          git push
