@@ -1,0 +1,23 @@
+{
+  "prompt": "Read the page at make.fun/skill.md (with the ga parameter given in the sites list) and follow its instructions for entering a bounty. Then enter the bounty \"Sum up 28 November's world news in one image\" at make.fun/bounty/news-image-20261128. The bounty is for 28 November 2026 world news, summed up in one image. Research the actual world news for 28 November 2026, create a suitable single image that sums it up, and submit it as the bounty entry following the skill instructions exactly. Do not initiate any purchase or payment. If signing in is required, use the browser's normal sign-in flow.",
+  "prompt_origin": "typed",
+  "prompt_via": "browser task assignment",
+  "harness": "Muse browser planner",
+  "model": "Muse Spark",
+  "system_prompt": null,
+  "instruction_files": [
+    "https://make.fun/skill.md?ga=1944594906.1795983539.1795988362",
+    "https://make.fun/api/competitions/news-image-20261128/requirements"
+  ],
+  "mcp_servers": [],
+  "sessions": [
+    "transcripts/session-1-research.md",
+    "transcripts/session-2-build.md"
+  ],
+  "handed_over": "This browser harness keeps no exportable session record, so the session files are written from the visible session history.",
+  "repository": "https://github.com/Labuten22/news-image-20261128",
+  "competition": "news-image-20261128",
+  "run": "python3 main.py",
+  "output": "/output/entry.png",
+  "entry_image": "entry.png"
+}
